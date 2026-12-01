@@ -1,49 +1,64 @@
+/*
+ * Global layer only: a small reset, the colour tokens, and the page
+ * background. Everything component-specific lives in that component's
+ * .module.css file.
+ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f6f7f9;
+  --surface: #ffffff;
+  --border: #e3e6ea;
+  --text: #16191d;
+  --text-muted: #5d646e;
+  --accent: #1f2328;
+  --accent-text: #ffffff;
+  --danger-bg: #fdeceb;
+  --danger-border: #f5c2c0;
+  --danger-text: #8c1d18;
+
+  --radius: 12px;
+  --shadow: 0 1px 2px rgb(16 22 26 / 6%), 0 8px 24px rgb(16 22 26 / 8%);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #0d1117;
+    --surface: #161b22;
+    --border: #2b3139;
+    --text: #e8eaed;
+    --text-muted: #9aa4b2;
+    --accent: #e8eaed;
+    --accent-text: #0d1117;
+    --danger-bg: #2d1416;
+    --danger-border: #5c2326;
+    --danger-text: #f5a9a6;
+
+    --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 35%);
   }
 }
 
-html {
-  height: 100%;
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
-  padding: 0;
+}
+
+body {
   margin: 0;
+  background: var(--background);
+  color: var(--text);
+  /* --font-geist-sans is supplied by next/font in app/layout.tsx. */
+  font-family:
+    var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+h1,
+h2,
+p,
+dl,
+dd {
+  margin: 0;
 }
